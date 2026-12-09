@@ -51,9 +51,10 @@ export async function handler(event) {
     return { statusCode: 400, body: "No points" };
   }
 
-  // 記下來源 IP（網頁版拒絕定位時至少能知道城市）
+  // 記下來源 IP（網頁版拒絕定位時至少能知道城市）+ 伺服器收到時間
   const ip = event.headers["client-ip"] || event.headers["x-forwarded-for"] || "";
-  const stamped = incoming.map(p => ({ ...p, ip }));
+  const received = new Date().toISOString();
+  const stamped = incoming.map(p => ({ ...p, ip, received }));
 
   // 讀取 → 合併 → 保留最新 1000 筆 → 寫回（衝突就重試一次）
   for (let attempt = 0; attempt < 2; attempt++) {
