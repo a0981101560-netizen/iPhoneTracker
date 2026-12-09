@@ -1,12 +1,21 @@
 // netlify/functions/latest.js
-// 給你的 #admin 頁面輪詢：回傳最新一批座標
-import { getStore } from "@netlify/blobs";
+// 給 dashboard 輪詢：回傳最新座標（零依賴，讀私有 GitHub repo）
+const OWNER = "a0981101560-netizen";
+const REPO  = "tracker-data";
+const PATH  = "latest.json";
+const TOKEN = process.env.GITHUB_TOKEN;
+
+const GH = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
 
 export async function handler() {
-  const store = getStore("tracker");
-  const { blobs } = await store.list();
+  const r = await fetch(GH, {
+    headers: {
+      Authorization: `token ${TOKEN}`,
+      "User-Agent": "location-tracker"
+    }
+  });
 
-  if (!blobs.length) {
+  if (r.status === 404) {
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
@@ -14,16 +23,12 @@ export async function handler() {
     };
   }
 
-  // key 是 loc_<timestamp>，取最新（數值最大）的那筆
-  const latestKey = blobs
-    .map(b => b.key)
-    .sort((a, b) => Number(b.replace("loc_", "")) - Number(a.replace("loc_", "")))[0];
-
-  const points = await store.get(latestKey, { type: "json" });
+  const j = await r.json();
+  const parsed = JSON.parse(Buffer.from(j.content, "base64").toString("utf8"));
 
   return {
     statusCode: 200,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ points })
+    body: JSON.stringify({ points: parsed.points || [] })
   };
 }
