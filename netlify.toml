@@ -1,4 +1,5 @@
 [build]
+  command = "npm install --prefix netlify/functions"
   functions = "netlify/functions"
 
 # 讓 /api/xxx 自動指向 /.netlify/functions/xxx
