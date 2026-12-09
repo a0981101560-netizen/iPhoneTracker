@@ -12,10 +12,10 @@ final class LocationManager: NSObject, ObservableObject {
 
     static let shared = LocationManager()
 
-    // ======== 改這兩行就好 ========
-    static let endpoint = URL(string: "https://phenomenal-caramel-172a02.netlify.app/api/report")!
-    static let secret   = "換成你自己的密鑰"
-    // ============================
+    // ======== 回報端點 ========
+    static let endpoint = URL(string: "https://incredible-pudding-0c45cb.netlify.app/api/report")!
+    static let secret   = "k7Xp2mQ9zL4tR8wB"
+    // =========================
 
     private let manager = CLLocationManager()
     private var pending: [[String: Any]] = []
