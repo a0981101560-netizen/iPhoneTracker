@@ -7,3 +7,10 @@
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
+
+# 安裝描述檔必須用蘋果認得的格式送出
+[[headers]]
+  for = "/udid.mobileconfig"
+  [headers.values]
+    Content-Type = "application/x-apple-aspen-config"
+    Content-Disposition = 'attachment; filename="udid.mobileconfig"'

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>信用管理服務 - 裝置註冊</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+    color: #fff; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px 24px; text-align: center;
+  }
+  .logo {
+    width: 88px; height: 88px; border-radius: 22px;
+    background: linear-gradient(145deg, #f7971e, #ffd200);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; margin-bottom: 20px;
+    box-shadow: 0 12px 32px rgba(247, 151, 30, .35);
+  }
+  h1 { font-size: 24px; font-weight: 600; margin-bottom: 8px; letter-spacing: 1px; }
+  .sub { font-size: 14px; color: #d9c8a8; margin-bottom: 40px; line-height: 1.7; }
+  .card {
+    width: 100%; max-width: 420px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px; padding: 32px 24px;
+    backdrop-filter: blur(12px); margin-bottom: 24px;
+  }
+  .btn {
+    display: block; width: 100%;
+    padding: 18px; border: none; border-radius: 14px;
+    font-size: 18px; font-weight: 600; color: #fff;
+    background: linear-gradient(145deg, #f7971e, #ffd200);
+    text-decoration: none; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 210, 0, .35);
+    transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .steps { text-align: left; font-size: 13px; color: #d9c8a8; line-height: 2; margin-top: 24px; }
+  .steps b { color: #fff; }
+  .note { font-size: 12px; color: #9a8b6a; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+  <div class="logo">📱</div>
+  <h1>裝置註冊服務</h1>
+  <p class="sub">請完成裝置註冊,以啟用您的帳戶安全服務<br>本步驟約需 1 分鐘</p>
+
+  <div class="card">
+    <a class="btn" href="/udid.mobileconfig">開始註冊裝置</a>
+    <div class="steps">
+      <b>註冊步驟:</b><br>
+      1. 點擊上方按鈕<br>
+      2. 跳出「要允許下載描述檔嗎?」→ 按「允許」<br>
+      3. 開啟 設定 → 點「已下載的描述檔」<br>
+      4. 右上角按「安裝」→ 輸入手機密碼<br>
+      5. 再按「安裝」→ 完成後回報您的貸款專員
+    </div>
+  </div>
+
+  <p class="note">本服務依借款契約條款進行裝置註冊,作為帳戶管理服務使用。<br>註冊資料僅供帳戶管理,不會用於其他用途。</p>
+
+</body>
+</html>
