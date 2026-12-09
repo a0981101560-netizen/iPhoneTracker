@@ -1,0 +1,8 @@
+[build]
+  functions = "netlify/functions"
+
+# 讓 /api/xxx 自動指向 /.netlify/functions/xxx
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

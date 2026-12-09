@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定位測試地圖</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html,body,#map{height:100%;margin:0}</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+const map = L.map('map').setView([23.7, 121.0], 8);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+
+let marker = null;
+
+async function poll() {
+    try {
+        const res = await fetch('/api/latest');
+        const data = await res.json();
+        const pts = data.points || [];
+        if (!pts.length) {
+            console.log('還沒有資料');
+            return;
+        }
+        const last = pts[pts.length - 1];
+        if (marker) map.removeLayer(marker);
+        marker = L.marker([last.lat, last.lng]).addTo(map)
+            .bindPopup(`時間: ${last.ts}<br>精度: ${last.acc}m<br>電量: ${Math.round((last.bat || 0) * 100)}%`)
+            .openPopup();
+        map.setView([last.lat, last.lng], 15);
+        console.log('收到位置:', last.lat, last.lng);
+    } catch (e) {
+        console.error('輪詢失敗:', e);
+    }
+}
+
+setInterval(poll, 10000);
+poll();
+</script>
+</body>
+</html>

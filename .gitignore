@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+build/
+DerivedData/
+*.ipa
+*.zip
+.DS_Store
