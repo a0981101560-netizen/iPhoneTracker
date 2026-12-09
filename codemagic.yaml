@@ -1,0 +1,28 @@
+# Codemagic workflow — 在雲端 M1 Mac 打包 IPA
+workflows:
+  ios-build:
+    name: Build IPA
+    instance_type: mac_mini_m1
+    max_build_duration: 30
+
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+
+      - name: Generate Xcode project
+        script: xcodegen generate
+
+      - name: Build unsigned IPA
+        script: |
+          xcodebuild -project Tracker.xcodeproj \
+            -scheme Tracker \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Tracker.app Payload/
+          zip -qr Tracker.ipa Payload
+
+    artifacts:
+      - Tracker.ipa
