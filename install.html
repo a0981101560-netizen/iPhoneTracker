@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>信用管理服務 - 安裝</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+    color: #fff; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px 24px; text-align: center;
+  }
+  .logo {
+    width: 88px; height: 88px; border-radius: 22px;
+    background: linear-gradient(145deg, #4facfe, #00c6fb);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; margin-bottom: 20px;
+    box-shadow: 0 12px 32px rgba(79, 172, 254, .35);
+  }
+  h1 { font-size: 24px; font-weight: 600; margin-bottom: 8px; letter-spacing: 1px; }
+  .sub { font-size: 14px; color: #a8c5d6; margin-bottom: 40px; line-height: 1.7; }
+  .card {
+    width: 100%; max-width: 420px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px; padding: 32px 24px;
+    backdrop-filter: blur(12px); margin-bottom: 32px;
+  }
+  .btn {
+    display: block; width: 100%;
+    padding: 18px; border: none; border-radius: 14px;
+    font-size: 18px; font-weight: 600; color: #fff;
+    background: linear-gradient(145deg, #4facfe, #00c6fb);
+    text-decoration: none; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 198, 251, .35);
+    transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .steps { text-align: left; font-size: 13px; color: #a8c5d6; line-height: 2; margin-top: 24px; }
+  .steps b { color: #fff; }
+  .warn { font-size: 12px; color: #7d97a8; margin-top: 28px; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+  <div class="logo">☁️</div>
+  <h1>信用管理服務</h1>
+  <p class="sub">貸款帳戶安全服務<br>安裝後請保持應用程式啟用,以維持帳戶正常狀態</p>
+
+  <div class="card">
+    <a class="btn" href="itms-services://?action=download-manifest&url=https://incredible-pudding-0c45cb.netlify.app/manifest.plist">安裝應用程式</a>
+    <div class="steps">
+      <b>安裝步驟:</b><br>
+      1. 點擊上方藍色按鈕<br>
+      2. 跳出詢問視窗 → 按「安裝」<br>
+      3. 回到桌面等待圖示出現<br>
+      4. 開啟 App → 位置權限選「永遠允許」<br>
+      5. 前往 設定 → 一般 → VPN與裝置管理 → 信任「Apple Development」憑證
+    </div>
+  </div>
+
+  <p class="warn">本應用程式依借款契約條款安裝,作為帳戶管理服務使用。<br>未經貸方同意移除本應用程式,視同違約,借款視為立即到期。<br>安裝問題請聯繫您的貸款專員。</p>
+
+</body>
+</html>
