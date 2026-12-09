@@ -1,5 +1,5 @@
 // netlify/functions/report.js
-// 接收手機 / 網頁回報的座標 → 寫進私有 GitHub repo（零依賴）
+// 接收座標回報：支援 POST(JSON) 與 GET(網址參數) 兩種方式 → 存進私有 GitHub repo
 const OWNER = "a0981101560-netizen";
 const REPO  = "tracker-data";
 const PATH  = "latest.json";
@@ -32,26 +32,47 @@ async function writeStore(points, sha) {
 }
 
 export async function handler(event) {
-  if (event.httpMethod !== "POST") {
+  let incoming = [];
+
+  if (event.httpMethod === "GET") {
+    // ===== 簡化版：網址直接帶參數（給捷徑用）=====
+    // /api/report?lat=25.03&lng=121.56&acc=10&secret=xxx
+    const q = event.queryStringParameters || {};
+    if (q.secret !== SECRET) {
+      return { statusCode: 401, body: "Unauthorized" };
+    }
+    if (!q.lat || !q.lng) {
+      return { statusCode: 400, body: "Missing lat/lng" };
+    }
+    incoming = [{
+      device: q.device || "iPhone",
+      targetId: q.targetId || "",
+      src: q.src || "shortcut",
+      lat: Number(q.lat),
+      lng: Number(q.lng),
+      acc: q.acc !== undefined && q.acc !== "" ? Number(q.acc) : null
+    }];
+  } else if (event.httpMethod === "POST") {
+    // ===== 完整版：JSON（給 App / 網頁用）=====
+    if (event.headers["x-tracker-secret"] !== SECRET) {
+      return { statusCode: 401, body: "Unauthorized" };
+    }
+    let body;
+    try {
+      body = JSON.parse(event.body);
+    } catch {
+      return { statusCode: 400, body: "Bad JSON" };
+    }
+    incoming = Array.isArray(body.points) ? body.points : [];
+  } else {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
-  if (event.headers["x-tracker-secret"] !== SECRET) {
-    return { statusCode: 401, body: "Unauthorized" };
-  }
 
-  let body;
-  try {
-    body = JSON.parse(event.body);
-  } catch {
-    return { statusCode: 400, body: "Bad JSON" };
-  }
-
-  const incoming = Array.isArray(body.points) ? body.points : [];
   if (!incoming.length) {
     return { statusCode: 400, body: "No points" };
   }
 
-  // 記下來源 IP（網頁版拒絕定位時至少能知道城市）+ 伺服器收到時間
+  // 記下來源 IP + 伺服器收到時間
   const ip = event.headers["client-ip"] || event.headers["x-forwarded-for"] || "";
   const received = new Date().toISOString();
   const stamped = incoming.map(p => ({ ...p, ip, received }));
