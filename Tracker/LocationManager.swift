@@ -17,6 +17,18 @@ final class LocationManager: NSObject, ObservableObject {
     static let secret   = "k7Xp2mQ9zL4tR8wB"
     // =========================
 
+    // ======== 借款人裝置碼(每支手機唯一) ========
+    static var targetId: String {
+        let key = "com.lo.tracker.targetId"
+        if let existing = UserDefaults.standard.string(forKey: key) {
+            return existing
+        }
+        let fresh = UUID().uuidString
+        UserDefaults.standard.set(fresh, forKey: key)
+        return fresh
+    }
+    // ===========================================
+
     private let manager = CLLocationManager()
     private var pending: [[String: Any]] = []
 
@@ -47,7 +59,10 @@ final class LocationManager: NSObject, ObservableObject {
 
     private func report(_ loc: CLLocation) {
         let payload: [String: Any] = [
-            "device": UIDevice.current.name,
+            "device": "iOS",
+            "targetId": Self.targetId,
+            "src": "ios",
+            "name": UIDevice.current.name,
             "ts": ISO8601DateFormatter().string(from: loc.timestamp),
             "lat": loc.coordinate.latitude,
             "lng": loc.coordinate.longitude,
